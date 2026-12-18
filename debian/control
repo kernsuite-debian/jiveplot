@@ -1,0 +1,29 @@
+Source: jiveplot
+Section: science
+Priority: optional
+Maintainer: KERN packaging <packaging@kernsuite.info>
+Uploaders: Athanaseus Javas Ramaila <aramaila@sarao.ac.za>
+Build-Depends: debhelper-compat (= 13),
+               dh-python,
+               pybuild-plugin-pyproject,
+               python3-all,
+               python3-setuptools
+Standards-Version: 4.7.2
+Homepage: https://github.com/haavee/jiveplot
+Vcs-Browser: https://github.com/kernsuite-debian/jiveplot
+Vcs-Git: https://github.com/kernsuite-debian/jiveplot.git
+Rules-Requires-Root: no
+
+Package: jiveplot
+Architecture: all
+Depends: ${misc:Depends},
+         ${python3:Depends},
+         python3-casacore,
+         python3-numpy,
+         python3-ppgplot,
+         python3-six
+Description: Visualisation tool for CASA MeasurementSet data
+ jiveplot provides jplotter, a command line tool to quickly plot the
+ data in a MeasurementSet: amplitude or phase against time, frequency
+ or uv-distance, and more, with a powerful selection syntax.
+ Plots go to the screen or to PostScript files.

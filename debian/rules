@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export PYBUILD_NAME=jiveplot
+# no upstream test suite; see builder/tests/jiveplot.sh
+export PYBUILD_DISABLE=test
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+# klk1 is still Python 2 only
+execute_after_dh_auto_install:
+	rm -f debian/jiveplot/usr/bin/klk1
+
+override_dh_compress:
+	dh_compress -X.pdf
